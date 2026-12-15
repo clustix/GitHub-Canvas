@@ -1,0 +1,191 @@
+:root[data-github-canvas] {
+  color-scheme: var(--canvas-scheme) !important;
+  --canvas-panel: color-mix(in srgb, var(--canvas-surface) var(--canvas-panel-opacity), transparent);
+  --canvas-toolbar: color-mix(in srgb, var(--canvas-header) var(--canvas-header-opacity), transparent);
+  --canvas-editor: color-mix(in srgb, var(--canvas-surface) var(--canvas-editor-opacity), transparent);
+  --canvas-menu: color-mix(in srgb, var(--canvas-surface) var(--canvas-menu-opacity), transparent);
+  --canvas-border: color-mix(in srgb, var(--canvas-text) var(--canvas-border-opacity), transparent);
+  --canvas-muted: color-mix(in srgb, var(--canvas-text) 76%, var(--canvas-surface));
+  --canvas-subtle: color-mix(in srgb, var(--canvas-accent) 9%, var(--canvas-panel));
+  --canvas-raised: color-mix(in srgb, var(--canvas-surface) 94%, var(--canvas-text));
+  --canvas-selected: color-mix(in srgb, var(--canvas-accent) 15%, var(--canvas-surface));
+  --canvas-danger: light-dark(#ad2535, #ff9aab);
+  --canvas-success: light-dark(#176135, #85e6a3);
+  --canvas-warning: light-dark(#825200, #ffd483);
+  --canvas-done: light-dark(#6639a6, #d2afff);
+
+  --bgColor-default: var(--canvas-panel) !important;
+  --bgColor-muted: var(--canvas-subtle) !important;
+  --bgColor-inset: var(--canvas-editor) !important;
+  --bgColor-emphasis: var(--canvas-muted) !important;
+  --bgColor-accent-muted: color-mix(in srgb, var(--canvas-accent) 18%, transparent) !important;
+  --fgColor-default: var(--canvas-text) !important;
+  --fgColor-muted: var(--canvas-muted) !important;
+  --fgColor-accent: var(--canvas-accent) !important;
+  --fgColor-link: var(--canvas-accent) !important;
+  --fgColor-danger: var(--canvas-danger) !important;
+  --fgColor-success: var(--canvas-success) !important;
+  --fgColor-attention: var(--canvas-warning) !important;
+  --fgColor-done: var(--canvas-done) !important;
+  --borderColor-default: var(--canvas-border) !important;
+  --borderColor-muted: color-mix(in srgb, var(--canvas-border) 68%, transparent) !important;
+  --borderColor-accent-emphasis: var(--canvas-accent) !important;
+  --focus-outlineColor: var(--canvas-accent) !important;
+  --overlay-bgColor: var(--canvas-menu) !important;
+  --overlay-borderColor: var(--canvas-border) !important;
+  --overlay-shadow: var(--canvas-shadow) !important;
+  --color-overlay-bg: var(--canvas-menu) !important;
+  --button-default-bgColor-rest: var(--canvas-raised) !important;
+  --button-default-bgColor-hover: var(--canvas-selected) !important;
+  --button-default-bgColor-active: var(--canvas-selected) !important;
+  --button-default-fgColor-rest: var(--canvas-text) !important;
+  --button-default-borderColor-rest: var(--canvas-border) !important;
+  --button-invisible-fgColor-rest: var(--canvas-text) !important;
+  --button-invisible-bgColor-hover: color-mix(in srgb, var(--canvas-accent) 15%, transparent) !important;
+  --header-bgColor: var(--canvas-toolbar) !important;
+  --header-fgColor-default: var(--canvas-text) !important;
+  --control-bgColor-rest: var(--canvas-raised) !important;
+  --control-bgColor-hover: var(--canvas-selected) !important;
+  --control-borderColor-rest: var(--canvas-border) !important;
+  --codeMirror-bgColor: var(--canvas-editor) !important;
+  --codeMirror-fgColor: var(--canvas-text) !important;
+  --borderRadius-medium: calc(var(--canvas-radius) * .55) !important;
+  --borderRadius-large: var(--canvas-radius) !important;
+
+  --color-canvas-default: var(--canvas-panel) !important;
+  --color-canvas-subtle: var(--canvas-subtle) !important;
+  --color-canvas-inset: var(--canvas-editor) !important;
+  --color-fg-default: var(--canvas-text) !important;
+  --color-fg-muted: var(--canvas-muted) !important;
+  --color-fg-subtle: var(--canvas-muted) !important;
+  --color-accent-fg: var(--canvas-accent) !important;
+  --color-border-default: var(--canvas-border) !important;
+  --color-border-muted: var(--canvas-border) !important;
+  --color-header-bg: var(--canvas-toolbar) !important;
+  --color-header-text: var(--canvas-text) !important;
+  --color-header-logo: var(--canvas-text) !important;
+  --color-btn-bg: var(--canvas-raised) !important;
+  --color-btn-hover-bg: var(--canvas-selected) !important;
+  --color-btn-text: var(--canvas-text) !important;
+  --color-btn-border: var(--canvas-border) !important;
+
+  background: radial-gradient(ellipse at 15% 0%, var(--canvas-glow), transparent 68%),
+    radial-gradient(ellipse at 95% 100%, var(--canvas-glow), transparent 55%),
+    var(--canvas-background) !important;
+  background-attachment: fixed !important;
+}
+
+:root[data-github-canvas] body {
+  isolation: isolate;
+  color: var(--canvas-text);
+  background: transparent !important;
+}
+
+:root[data-github-canvas] #github-canvas-background {
+  position: fixed !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  display: block !important;
+  height: 100% !important;
+  width: 100% !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  color-scheme: normal;
+}
+
+:root[data-github-canvas] :is(.application-main, #js-repo-pjax-container, .js-repo-nav,
+  .Layout-main, .Layout-sidebar, .feed-background, .dashboard, [data-turbo-body],
+  #repo-content-pjax-container, .repository-content, #repository-container-header) {
+  background-color: transparent !important;
+}
+
+:root[data-github-canvas] :is(.AppHeader, .AppHeader-globalBar, header.Header, header[role='banner'], .HeaderMktg) {
+  background-color: var(--canvas-toolbar) !important;
+  color: var(--canvas-text) !important;
+  border-color: var(--canvas-border) !important;
+  backdrop-filter: blur(var(--canvas-blur));
+}
+
+/* GitHub's global and local bars sit inside the painted AppHeader. */
+:root[data-github-canvas] .AppHeader :is(.AppHeader-globalBar, .AppHeader-localBar) {
+  background-color: transparent !important;
+  backdrop-filter: none;
+}
+
+:root[data-github-canvas] :is(.AppHeader, header.Header) :is(.AppHeader-logo, .AppHeader-button, .Header-link,
+  .AppHeader-context-item-label, .AppHeader-searchButton, .AppHeader-search-whenRegular, .AppHeader-menuButton) {
+  color: var(--canvas-text) !important;
+}
+
+:root[data-github-canvas] :is(.Box, .discussion-timeline .timeline-comment, .dashboard-sidebar .dashboard-sidebar-box,
+  .feed-item-content, .js-feed-item-view, .profile-timeline-card-wrapper, .discussion-sidebar-item .Box,
+  [data-testid='issue-viewer-issue-container']) {
+  background-color: var(--canvas-panel) !important;
+  border-color: var(--canvas-border) !important;
+  border-radius: var(--canvas-radius) !important;
+  backdrop-filter: blur(var(--canvas-blur));
+  box-shadow: var(--canvas-shadow);
+}
+
+:root[data-github-canvas] :is(.Box-header, .Box-footer, .timeline-comment-header) {
+  background-color: var(--canvas-subtle) !important;
+  border-color: var(--canvas-border) !important;
+}
+
+:root[data-github-canvas] :is(.Box > .Box-header, .timeline-comment > .timeline-comment-header) {
+  border-start-start-radius: var(--canvas-radius);
+  border-start-end-radius: var(--canvas-radius);
+}
+
+:root[data-github-canvas] :is(.Box > .Box-footer) {
+  border-end-start-radius: var(--canvas-radius);
+  border-end-end-radius: var(--canvas-radius);
+}
+
+:root[data-github-canvas] :is(dialog[open], [role='dialog'].Modal, .Overlay, .Popover-message,
+  .SelectMenu-modal, .dropdown-menu, .ActionMenu-menu, .command-palette-dialog,
+  [class*='prc-Overlay-Overlay-'], [class*='Overlay-module__overlay'],
+  details-menu, anchored-position > [role='listbox'],
+  [role='menu']:not(:is(dialog, .Overlay, .SelectMenu-modal, .dropdown-menu, .Popover-message,
+    .ActionMenu-menu, [class*='prc-Overlay-Overlay-'], [class*='Overlay-module__overlay']) [role='menu'])) {
+  background-color: var(--canvas-menu) !important;
+  color: var(--canvas-text) !important;
+  border-color: var(--canvas-border) !important;
+  border-radius: var(--canvas-radius) !important;
+  backdrop-filter: blur(var(--canvas-blur));
+  box-shadow: var(--canvas-shadow) !important;
+}
+
+/* Menu headers, lists and footers share the overlay's single glass surface. */
+:root[data-github-canvas] :is(dialog[open], .Overlay, .SelectMenu-modal, .dropdown-menu, .Popover-message,
+  .ActionMenu-menu, [class*='prc-Overlay-Overlay-'], [class*='Overlay-module__overlay'])
+  :is(.Overlay-header, .Overlay-body, .Overlay-footer, .Overlay-titleWrap, .SelectMenu-header,
+    .SelectMenu-list, .SelectMenu-footer, .ActionListWrap, [role='menu'], [role='listbox'],
+    [class*='prc-Overlay-Header-'], [class*='prc-Overlay-Body-'], [class*='prc-Overlay-Footer-']) {
+  background-color: transparent !important;
+  color: var(--canvas-text) !important;
+  border-color: var(--canvas-border) !important;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+
+:root[data-github-canvas] :is(.ActionListItem, .SelectMenu-item, .dropdown-item,
+  [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox'], [role='listbox'] [role='option'])
+  :is(.ActionListItem-label, .ActionListItem-description) {
+  color: inherit;
+}
+
+:root[data-github-canvas] :is(.react-code-view, .blob-wrapper, .CodeMirror, .cm-editor, .markdown-body pre,
+  .file-editor-textarea, .react-blob-print-hide > [role='grid']) {
+  background-color: var(--canvas-editor) !important;
+  color: var(--canvas-text);
+}
+
+:root[data-github-canvas] :is(.react-code-text, .blob-code, .blob-code-inner, .cm-content) { color: var(--canvas-text); }
+:root[data-github-canvas] :is(.pl-c, .pl-c1 .pl-c) { color: var(--canvas-muted); }
+:root[data-github-canvas] :is(.pl-k, .pl-smi) { color: var(--canvas-danger); }
+:root[data-github-canvas] :is(.pl-en, .pl-e) { color: var(--canvas-done); }
+:root[data-github-canvas] :is(.pl-s, .pl-s .pl-pds, .pl-pds, .pl-sr) { color: var(--canvas-success); }
+:root[data-github-canvas] :is(.pl-c1, .pl-v, .pl-cce, .pl-s1) { color: var(--canvas-accent); }

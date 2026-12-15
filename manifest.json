@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Canvas",
+  "version": "1.1.0",
+  "description": "Темы, прозрачность, изображения и видео для GitHub.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://github.com/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "github-canvas@clustix.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "48": "extension/icon.svg", "96": "extension/icon.svg" },
+  "action": {
+    "default_title": "GitHub Canvas",
+    "default_icon": "extension/icon.svg",
+    "default_popup": "extension/settings.html"
+  },
+  "options_ui": { "page": "extension/settings.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "css": ["extension/github.css"],
+      "js": ["extension/theme.js", "extension/github.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["extension/background.html"], "matches": ["https://github.com/*"] }
+  ]
+}

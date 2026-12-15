@@ -1,0 +1,19 @@
+
+.canvas-media :is(img, video) {
+  display: block;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--canvas-fit);
+  object-position: var(--canvas-position);
+  filter: blur(var(--canvas-media-blur)) saturate(var(--canvas-saturation));
+  pointer-events: none;
+}
+.canvas-media[data-loaded]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, #000 var(--canvas-dim), transparent);
+  pointer-events: none;
+}
+.canvas-media [hidden] { display: none; }

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Canvas</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="media.css">
+  <link rel="stylesheet" href="settings.css">
+  <script defer src="theme.js"></script>
+  <script defer src="files.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="settings.js"></script>
+</head>
+<body>
+  <main class="editor">
+    <header class="top">
+      <img src="icon.svg" width="36" height="36" alt="">
+      <div class="brand"><h1>GitHub Canvas</h1><p>Оформление github.com</p></div>
+      <label class="switch" title="Включить тему на GitHub">
+        <input type="checkbox" name="enabled" form="theme" role="switch" aria-label="Включить тему на GitHub">
+        <span aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <section class="preview" id="preview" aria-label="Предпросмотр темы">
+      <div class="canvas-media preview-media" id="preview-media" aria-hidden="true"></div>
+      <div class="sample" aria-hidden="true">
+        <div class="sample-header"><i></i><b>octo / example</b></div>
+        <div class="sample-page">
+          <div class="sample-tabs"><b>Код</b><span>Задачи</span><span>Запросы</span></div>
+          <div class="sample-card"><div><b>README.md</b><span></span></div><i></i><i></i></div>
+          <div class="sample-menu"><b>Меню</b><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="preview-caption"><span id="preview-name"></span><span>Предпросмотр</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы настроек">
+      <button type="button" aria-pressed="true" aria-controls="presets-panel">Пресеты</button>
+      <button type="button" aria-pressed="false" aria-controls="surfaces-panel">Блоки</button>
+      <button type="button" aria-pressed="false" aria-controls="media-panel">Фон</button>
+    </nav>
+
+    <form id="theme">
+      <section id="presets-panel" aria-label="Пресеты темы">
+        <fieldset class="schemes">
+          <legend>Вариант темы</legend>
+          <label><input type="radio" name="scheme" value="light"><span>Светлый</span></label>
+          <label><input type="radio" name="scheme" value="dark"><span>Тёмный</span></label>
+        </fieldset>
+        <div class="presets" id="presets"></div>
+        <div class="section-title">Палитра</div>
+        <div class="colors" id="colors"></div>
+      </section>
+      <section id="surfaces-panel" aria-label="Настройки блоков" hidden>
+        <div class="sliders" id="surface-sliders"></div>
+        <label class="row">Тени блоков<input type="checkbox" name="shadow"></label>
+      </section>
+      <section id="media-panel" aria-label="Настройки фона" hidden>
+        <label class="row">Источник<select name="mediaSource"><option value="none">Без медиа</option><option value="url">По ссылке</option><option value="file">Из файла</option></select></label>
+        <div id="media-fields" hidden>
+          <div id="url-fields" hidden>
+            <label class="row">Медиа<select name="mediaType"><option value="image">Картинка</option><option value="gif">GIF</option><option value="video">Видео</option></select></label>
+            <label class="url-field">Прямая HTTPS-ссылка<input type="url" name="mediaUrl" placeholder="https://…" maxlength="4096" aria-describedby="url-hint"></label>
+            <p class="hint" id="url-hint">Укажите ссылку на сам файл, например GIF, MP4 или WebM.</p>
+          </div>
+          <div id="file-fields" hidden>
+            <label class="url-field">Файл с устройства<input type="file" id="media-file" accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,.mp4,.m4v,.webm,.ogv,.ogg" aria-describedby="file-hint"></label>
+            <p class="hint" id="file-hint">Изображение, GIF или видео до 100 МБ.</p>
+            <div class="file-selection" id="file-selection" hidden>
+              <span id="file-name"></span>
+              <button type="button" class="quiet" id="remove-file">Убрать</button>
+            </div>
+          </div>
+          <p class="hint media-message" id="media-message" role="status" hidden></p>
+          <label class="row">Масштаб<select name="fit"><option value="cover">Заполнить</option><option value="contain">Вписать</option><option value="fill">Растянуть</option></select></label>
+          <label class="row">Положение<select name="position"><option value="center">Центр</option><option value="top">Верх</option><option value="bottom">Низ</option><option value="left">Слева</option><option value="right">Справа</option></select></label>
+          <div class="sliders" id="media-sliders"></div>
+        </div>
+        <label class="row">Градиент фона<input type="checkbox" name="gradient"></label>
+        <label class="row">Отключить видео и GIF <input type="checkbox" name="reduceMotion"></label>
+      </section>
+    </form>
+
+    <footer>
+      <div class="actions">
+        <button type="button" class="quiet" id="reset">Сбросить</button>
+        <button type="submit" form="theme" class="save">Применить</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </footer>
+  </main>
+</body>
+</html>
