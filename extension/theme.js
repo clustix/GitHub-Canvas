@@ -3,6 +3,8 @@ const canvasTheme = (() => {
   const key = 'theme';
   const colors = ['background', 'surface', 'header', 'text', 'accent'];
   const palette = (...values) => Object.fromEntries(colors.map((name, index) => [name, values[index]]));
+  const tintStrength = { glass: .9, material: 1, modern: .6, aurora: 1.15, paper: .55, midnight: .72 };
+  const tintByRole = { background: .46, surface: .36, header: .54, text: .12, accent: .88 };
   const presets = {
     glass: {
       label: 'Liquid Glass',
@@ -49,7 +51,7 @@ const canvasTheme = (() => {
   };
 
   const defaults = {
-    ...presets.glass.dark, ...presets.glass.surfaces, scheme: 'dark', enabled: true, preset: 'glass',
+    ...presets.glass.surfaces, scheme: 'dark', enabled: true, preset: 'glass', primary: null,
     mediaSource: 'none', mediaType: 'image', file: null, mediaUrl: '', fit: 'cover',
     position: 'center', dim: 32, mediaBlur: 0, saturation: 100, reduceMotion: false,
   };
@@ -63,6 +65,42 @@ const canvasTheme = (() => {
     fit: ['cover', 'contain', 'fill'], position: ['center', 'top', 'bottom', 'left', 'right'],
   };
   const toggles = ['enabled', 'shadow', 'gradient', 'reduceMotion'];
+
+  function hexColor(value) {
+    if (typeof value !== 'string' || !/^#?[0-9a-f]{6}$/i.test(value)) return null;
+    return `#${value.replace(/^#/, '').toLowerCase()}`;
+  }
+
+  function primaryColor(source, base) {
+    if (Object.hasOwn(source, 'primary')) return hexColor(source.primary);
+    // Older versions saved five independent colors. Reuse the accent first.
+    for (const role of ['accent', ...colors.slice(0, -1)]) {
+      const color = hexColor(source[role]);
+      if (color && color !== base[role]) return color;
+    }
+    return null;
+  }
+
+  function lightness(hex) {
+    const [r, g, b] = [1, 3, 5].map(offset => {
+      const channel = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+    });
+    const l = Math.cbrt(.41222 * r + .53633 * g + .05145 * b);
+    const m = Math.cbrt(.21190 * r + .68070 * g + .10740 * b);
+    const s = Math.cbrt(.08830 * r + .28172 * g + .62998 * b);
+    return .21045 * l + .79362 * m - .00407 * s;
+  }
+
+  function colorsFor(settings, id = settings.preset) {
+    const base = presets[id][settings.scheme];
+    if (!settings.primary) return base;
+    return Object.fromEntries(colors.map(role => {
+      const tone = lightness(base[role]).toFixed(4);
+      const chroma = (tintByRole[role] * tintStrength[id]).toFixed(3);
+      return [role, `oklch(from ${settings.primary} ${tone} calc(c * ${chroma}) h)`];
+    }));
+  }
 
   function mediaUrl(value) {
     if (typeof value !== 'string' || value.length > 4096) return '';
@@ -80,9 +118,7 @@ const canvasTheme = (() => {
     for (const [name, values] of Object.entries(choices)) {
       if (values.includes(source[name])) settings[name] = source[name];
     }
-    for (const name of colors) {
-      if (typeof source[name] === 'string' && /^#[0-9a-f]{6}$/i.test(source[name])) settings[name] = source[name];
-    }
+    settings.primary = primaryColor(source, presets[settings.preset][settings.scheme]);
     settings.menuOpacity = presets[settings.preset].surfaces.menuOpacity;
     for (const [name, max] of Object.entries(ranges)) {
       if (Number.isFinite(source[name])) settings[name] = Math.min(max, Math.max(0, Math.round(source[name])));
@@ -105,18 +141,17 @@ const canvasTheme = (() => {
   function usePreset(settings, id) {
     if (!Object.hasOwn(presets, id)) return normalize(settings);
     const scheme = settings.scheme === 'light' ? 'light' : 'dark';
-    return normalize({ ...settings, ...presets[id].surfaces, ...presets[id][scheme], preset: id, scheme });
+    return normalize({ ...settings, ...presets[id].surfaces, preset: id, scheme });
   }
 
   function useScheme(settings, scheme) {
     if (!choices.scheme.includes(scheme) || settings.scheme === scheme) return settings;
-    return normalize({ ...settings, ...presets[settings.preset][scheme], scheme });
+    return normalize({ ...settings, scheme });
   }
 
   function isCustomized(settings) {
     const preset = presets[settings.preset];
-    return Object.entries({ ...preset[settings.scheme], ...preset.surfaces })
-      .some(([key, value]) => settings[key] !== value);
+    return Boolean(settings.primary) || Object.entries(preset.surfaces).some(([key, value]) => settings[key] !== value);
   }
 
   function sourceMedia(settings, prefersReducedMotion) {
@@ -131,13 +166,14 @@ const canvasTheme = (() => {
 
   function paint(style, settings) {
     const properties = {
-      ...Object.fromEntries(colors.map(name => [name, settings[name]])),
+      ...colorsFor(settings),
       scheme: settings.scheme,
       'panel-opacity': `${settings.panelOpacity}%`, 'header-opacity': `${settings.headerOpacity}%`,
       'editor-opacity': `${settings.editorOpacity}%`, 'menu-opacity': `${settings.menuOpacity}%`,
       'border-opacity': `${settings.borderOpacity}%`,
       blur: `${settings.blur}px`, radius: `${settings.radius}px`,
       shadow: settings.shadow ? '0 10px 24px #00000020' : 'none',
+      'menu-shadow': settings.shadow ? '0 12px 30px #00000028' : '0 0 transparent',
       glow: settings.gradient ? 'color-mix(in srgb, var(--canvas-accent) 24%, transparent)' : 'transparent',
       dim: `${settings.dim}%`, 'media-blur': `${settings.mediaBlur}px`, saturation: `${settings.saturation}%`,
       fit: settings.fit, position: settings.position,
@@ -168,5 +204,6 @@ const canvasTheme = (() => {
     });
   }
 
-  return { key, presets, defaults, normalize, usePreset, useScheme, isCustomized, paint, clear, mediaUrl, sourceMedia, read, watch };
+  return { key, presets, defaults, normalize, usePreset, useScheme, isCustomized, colorsFor, hexColor,
+    paint, clear, mediaUrl, sourceMedia, read, watch };
 })();

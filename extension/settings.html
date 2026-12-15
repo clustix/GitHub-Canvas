@@ -6,10 +6,12 @@
   <title>GitHub Canvas</title>
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="media.css">
+  <link rel="stylesheet" href="menu.css">
   <link rel="stylesheet" href="settings.css">
   <script defer src="theme.js"></script>
   <script defer src="files.js"></script>
   <script defer src="media.js"></script>
+  <script defer src="color-picker.js"></script>
   <script defer src="settings.js"></script>
 </head>
 <body>
@@ -50,8 +52,20 @@
           <label><input type="radio" name="scheme" value="dark"><span>Тёмный</span></label>
         </fieldset>
         <div class="presets" id="presets"></div>
-        <div class="section-title">Палитра</div>
-        <div class="colors" id="colors"></div>
+        <div class="primary-row">
+          <label for="primary-color">Основной цвет</label>
+          <input type="text" name="primary" id="primary-color" maxlength="7" placeholder="#A5C7FF" spellcheck="false" autocomplete="off">
+          <button type="button" class="quiet" id="reset-color" hidden>Цвет стиля</button>
+        </div>
+        <div class="color-swatches" id="color-swatches" aria-label="Готовые основные цвета"></div>
+        <button type="button" class="quiet color-toggle" id="toggle-color-picker" aria-expanded="false" aria-controls="color-picker">Свой цвет</button>
+        <fieldset class="color-picker" id="color-picker" hidden>
+          <legend>Свой цвет</legend>
+          <div class="color-plane" aria-hidden="true"><span></span></div>
+          <label class="color-range">Оттенок<input type="range" min="0" max="359" value="0" data-channel="hue"></label>
+          <label class="color-range">Насыщенность<input type="range" min="0" max="100" value="100" data-channel="saturation"></label>
+          <label class="color-range">Яркость<input type="range" min="0" max="100" value="100" data-channel="brightness"></label>
+        </fieldset>
       </section>
       <section id="surfaces-panel" aria-label="Настройки блоков" hidden>
         <div class="sliders" id="surface-sliders"></div>
@@ -66,7 +80,8 @@
             <p class="hint" id="url-hint">Укажите ссылку на сам файл, например GIF, MP4 или WebM.</p>
           </div>
           <div id="file-fields" hidden>
-            <label class="url-field">Файл с устройства<input type="file" id="media-file" accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,.mp4,.m4v,.webm,.ogv,.ogg" aria-describedby="file-hint"></label>
+            <label class="url-field" id="file-picker" hidden>Файл с устройства<input type="file" id="media-file" accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,.mp4,.m4v,.webm,.ogv,.ogg" aria-describedby="file-hint"></label>
+            <button type="button" class="quiet choose-file" id="open-file-picker" hidden>Выбрать файл в боковой панели</button>
             <p class="hint" id="file-hint">Изображение, GIF или видео до 100 МБ.</p>
             <div class="file-selection" id="file-selection" hidden>
               <span id="file-name"></span>

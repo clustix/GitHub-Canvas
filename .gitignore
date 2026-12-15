@@ -1,0 +1,62 @@
+# Agent tooling (skills, prompts, local configs)
+.claude/
+.claude*
+.cursor/
+.cursor*
+.codex/
+.codex*
+.agents/
+.agent/
+.aider*
+.continue/
+.opencode/
+.openhands/
+.kiro/
+.qwen/
+.gemini/
+.windsurf/
+.roo/
+.amazonq/
+.zed/
+skills/
+SKILL.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.copilot/
+copilot-instructions.md
+*.agent.md
+*.instructions.md
+
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# Build output
+dist/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+.cache/
+tmp/

@@ -1,6 +1,7 @@
 :root[data-github-canvas] {
   color-scheme: var(--canvas-scheme) !important;
   --canvas-panel: color-mix(in srgb, var(--canvas-surface) var(--canvas-panel-opacity), transparent);
+  --canvas-content: color-mix(in srgb, var(--canvas-panel) 45%, transparent);
   --canvas-toolbar: color-mix(in srgb, var(--canvas-header) var(--canvas-header-opacity), transparent);
   --canvas-editor: color-mix(in srgb, var(--canvas-surface) var(--canvas-editor-opacity), transparent);
   --canvas-menu: color-mix(in srgb, var(--canvas-surface) var(--canvas-menu-opacity), transparent);
@@ -95,10 +96,20 @@
   color-scheme: normal;
 }
 
-:root[data-github-canvas] :is(.application-main, #js-repo-pjax-container, .js-repo-nav,
+:root[data-github-canvas] :where(#js-repo-pjax-container, .js-repo-nav,
   .Layout-main, .Layout-sidebar, .feed-background, .dashboard, [data-turbo-body],
-  #repo-content-pjax-container, .repository-content, #repository-container-header) {
+  #repo-content-pjax-container, .repository-content, #repository-container-header,
+  .application-main:has(:where(main, [role='main']))) {
   background-color: transparent !important;
+}
+
+/* Text outside a card can still sit over a photo or video. Paint the innermost
+   main landmark once, so nested layout wrappers do not accumulate opacity. */
+:root[data-github-canvas] :where(main, [role='main'], .application-main):not(:has(
+  :where(main, [role='main'], .application-main))),
+:root[data-github-canvas] :where(footer, [role='contentinfo']):not(:where(main, article, [role='main'], .Box) *) {
+  background-color: var(--canvas-content) !important;
+  border-radius: var(--canvas-radius);
 }
 
 :root[data-github-canvas] :is(.AppHeader, .AppHeader-globalBar, header.Header, header[role='banner'], .HeaderMktg) {
@@ -120,13 +131,56 @@
 }
 
 :root[data-github-canvas] :is(.Box, .discussion-timeline .timeline-comment, .dashboard-sidebar .dashboard-sidebar-box,
-  .feed-item-content, .js-feed-item-view, .profile-timeline-card-wrapper, .discussion-sidebar-item .Box,
-  [data-testid='issue-viewer-issue-container']) {
+  .feed-item-content, .js-feed-item-view, .discussion-sidebar-item .Box,
+  .profile-timeline-card-wrapper:not(:where(.profile-timeline, .contribution-activity-listing) *),
+  [data-testid='issue-viewer-issue-container'], :where(.Layout-sidebar, .repository-sidebar) > .BorderGrid,
+  :where(#user-repositories-list, #user-starred-repos, #user-stars-list, .js-repo-list,
+    [data-testid='results-list']):not(:where(.Box *, #user-repositories-list *, #user-starred-repos *,
+      #user-stars-list *, .js-repo-list *)),
+  :where(#readme, table:has(.react-directory-filename-column)):not(:where(.Box, .Box *)),
+  .js-profile-editable-area, .js-yearly-contributions, .profile-timeline,
+  .contribution-activity-listing:not(:has(.profile-timeline)),
+  :where(.js-calendar-graph:not(.js-yearly-contributions *),
+    .js-profile-timeline-container:not(:has(.contribution-activity-listing, .profile-timeline, .js-yearly-contributions)),
+    .js-profile-timeline-year-list, .profile-timeline-year-list),
+  :where(main, [role='main'], .application-main) :where(
+    :is(section, article, [role='region']):has(> :is(h1, h2, h3, h4, header)):not(
+      :is(.Box, .markdown-body, .timeline-comment, .Overlay, .Popover-message, dialog,
+        .js-profile-editable-area, .contribution-activity-listing, .js-yearly-contributions,
+        #user-repositories-list, #user-starred-repos, #user-stars-list) *
+    ):not(:has(.Box, .timeline-comment, .js-yearly-contributions, .contribution-activity-listing,
+      #user-repositories-list, #user-starred-repos, #user-stars-list))
+  )) {
   background-color: var(--canvas-panel) !important;
   border-color: var(--canvas-border) !important;
   border-radius: var(--canvas-radius) !important;
   backdrop-filter: blur(var(--canvas-blur));
   box-shadow: var(--canvas-shadow);
+}
+
+:root[data-github-canvas] :is(.js-yearly-contributions, .profile-timeline, .js-profile-editable-area,
+  .contribution-activity-listing:not(:has(.profile-timeline)),
+  :where(#user-repositories-list, #user-starred-repos, #user-stars-list):not(.Box, .Box *)) {
+  box-sizing: border-box;
+  padding: clamp(8px, 1vw, 14px);
+  outline: 1px solid var(--canvas-border);
+  outline-offset: -1px;
+}
+
+:root[data-github-canvas] :where(#user-repositories-list, #user-starred-repos, #user-stars-list)
+  :where(li, .border-bottom):has(:where(h3, [itemprop='name codeRepository'])) {
+  border-color: var(--canvas-border) !important;
+}
+
+:root[data-github-canvas] :is(#user-starred-repos, #user-stars-list):not(
+  :where(#user-starred-repos, #user-stars-list) *) {
+  margin-block-start: max(16px, var(--canvas-radius)) !important;
+}
+
+/* GitHub renders the activity loader directly after the timeline. */
+:root[data-github-canvas] :is(.profile-timeline, .contribution-activity-listing:not(:has(.profile-timeline)),
+  .js-profile-timeline-container:not(:has(.profile-timeline, .contribution-activity-listing, .js-yearly-contributions))) {
+  margin-block-end: 16px !important;
 }
 
 :root[data-github-canvas] :is(.Box-header, .Box-footer, .timeline-comment-header) {
@@ -151,11 +205,12 @@
   [role='menu']:not(:is(dialog, .Overlay, .SelectMenu-modal, .dropdown-menu, .Popover-message,
     .ActionMenu-menu, [class*='prc-Overlay-Overlay-'], [class*='Overlay-module__overlay']) [role='menu'])) {
   background-color: var(--canvas-menu) !important;
+  background-image: var(--canvas-menu-image) !important;
   color: var(--canvas-text) !important;
   border-color: var(--canvas-border) !important;
-  border-radius: var(--canvas-radius) !important;
-  backdrop-filter: blur(var(--canvas-blur));
-  box-shadow: var(--canvas-shadow) !important;
+  border-radius: var(--canvas-menu-radius) !important;
+  backdrop-filter: var(--canvas-menu-filter);
+  box-shadow: var(--canvas-menu-edge), var(--canvas-menu-shadow) !important;
 }
 
 /* Menu headers, lists and footers share the overlay's single glass surface. */
@@ -164,11 +219,39 @@
   :is(.Overlay-header, .Overlay-body, .Overlay-footer, .Overlay-titleWrap, .SelectMenu-header,
     .SelectMenu-list, .SelectMenu-footer, .ActionListWrap, [role='menu'], [role='listbox'],
     [class*='prc-Overlay-Header-'], [class*='prc-Overlay-Body-'], [class*='prc-Overlay-Footer-']) {
-  background-color: transparent !important;
+  background: transparent !important;
   color: var(--canvas-text) !important;
   border-color: var(--canvas-border) !important;
   backdrop-filter: none;
   box-shadow: none !important;
+}
+
+:root[data-github-canvas] :where(dialog, .Overlay, .dropdown-menu, .SelectMenu-modal, .ActionMenu-menu,
+  [role='menu'], details-menu, [class*='prc-Overlay-Overlay-'])
+  :where(.ActionListItem, .SelectMenu-item, .dropdown-item, [role='menuitem'],
+    [role='menuitemradio'], [role='menuitemcheckbox']) {
+  border-radius: var(--canvas-menu-item-radius) !important;
+}
+
+:root[data-github-canvas] :where(dialog, .Overlay, .dropdown-menu, .SelectMenu-modal, .ActionMenu-menu,
+  [role='menu'], details-menu, [class*='prc-Overlay-Overlay-'])
+  :where(.ActionListContent, .SelectMenu-item, .dropdown-item,
+    a[role='menuitem'], button[role='menuitem']):not(:where(.ActionListContent) *) {
+  padding-block: var(--canvas-menu-row-padding) !important;
+}
+
+:root[data-github-canvas] :where(dialog, .Overlay, .dropdown-menu, .SelectMenu-modal, .ActionMenu-menu,
+  [role='menu'], details-menu, [class*='prc-Overlay-Overlay-'])
+  :where(.ActionListItem, .SelectMenu-item, .dropdown-item, [role='menuitem'],
+    [role='menuitemradio'], [role='menuitemcheckbox']):is(:hover, :focus-visible, [aria-current='page'], [aria-selected='true']) {
+  background-color: var(--canvas-menu-highlight) !important;
+  box-shadow: var(--canvas-menu-hover-edge);
+}
+
+:root[data-github-canvas] :where(dialog, .Overlay, .dropdown-menu, [role='menu'], details-menu,
+  [class*='prc-Overlay-Overlay-']) :where([role='separator'], .ActionList-sectionDivider, .dropdown-divider) {
+  border-block-start: 1px var(--canvas-menu-divider) var(--canvas-border) !important;
+  background: transparent !important;
 }
 
 :root[data-github-canvas] :is(.ActionListItem, .SelectMenu-item, .dropdown-item,

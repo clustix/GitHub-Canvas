@@ -14,7 +14,7 @@
       return;
     }
 
-    root.setAttribute('data-github-canvas', '');
+    root.setAttribute('data-github-canvas', settings.preset);
     canvasTheme.paint(root.style, settings);
     if (!canvasTheme.sourceMedia(settings, motion.matches)) {
       removeFrame();

@@ -1,0 +1,58 @@
+:is([data-github-canvas], [data-canvas-style]) {
+  --canvas-menu-light: color-mix(in srgb, var(--canvas-accent) calc(var(--canvas-menu-opacity) * .22), transparent);
+  --canvas-menu-highlight: color-mix(in srgb, var(--canvas-accent) 15%, transparent);
+  --canvas-menu-radius: var(--canvas-radius);
+  --canvas-menu-item-radius: calc(var(--canvas-menu-radius) * .55);
+  --canvas-menu-row-padding: 7px;
+  --canvas-menu-filter: blur(var(--canvas-blur));
+  --canvas-menu-image: none;
+  --canvas-menu-edge: inset 0 0 0 transparent;
+  --canvas-menu-hover-edge: inset 0 0 0 transparent;
+  --canvas-menu-divider: solid;
+}
+
+:is([data-github-canvas='glass'], [data-canvas-style='glass']) {
+  --canvas-menu-image: linear-gradient(150deg, var(--canvas-menu-light), transparent 55%);
+  --canvas-menu-filter: blur(calc(var(--canvas-blur) * 1.5)) saturate(1.3);
+  --canvas-menu-edge: inset 0 1px var(--canvas-menu-light);
+}
+
+:is([data-github-canvas='material'], [data-canvas-style='material']) {
+  --canvas-menu-radius: calc(var(--canvas-radius) * 1.2);
+  --canvas-menu-item-radius: 999px;
+  --canvas-menu-row-padding: 10px;
+  --canvas-menu-image: linear-gradient(var(--canvas-menu-light), var(--canvas-menu-light));
+  --canvas-menu-highlight: color-mix(in srgb, var(--canvas-accent) 24%, transparent);
+}
+
+:is([data-github-canvas='modern'], [data-canvas-style='modern']) {
+  --canvas-menu-radius: calc(var(--canvas-radius) * .55);
+  --canvas-menu-item-radius: calc(var(--canvas-menu-radius) * .35);
+  --canvas-menu-row-padding: 5px;
+  --canvas-menu-hover-edge: inset 2px 0 var(--canvas-accent);
+  --canvas-menu-edge: inset 0 1px var(--canvas-menu-light);
+}
+
+:is([data-github-canvas='aurora'], [data-canvas-style='aurora']) {
+  --canvas-menu-image: radial-gradient(ellipse at 0% 0%, var(--canvas-menu-light), transparent 65%),
+    radial-gradient(ellipse at 100% 100%, var(--canvas-menu-light), transparent 75%);
+  --canvas-menu-radius: calc(var(--canvas-radius) * 1.25);
+  --canvas-menu-row-padding: 9px;
+  --canvas-menu-filter: blur(calc(var(--canvas-blur) * 1.3)) saturate(1.4);
+  --canvas-menu-hover-edge: inset 0 0 0 1px var(--canvas-menu-light);
+}
+
+:is([data-github-canvas='paper'], [data-canvas-style='paper']) {
+  --canvas-menu-radius: calc(var(--canvas-radius) * .6);
+  --canvas-menu-row-padding: 8px;
+  --canvas-menu-edge: inset 0 0 0 1px var(--canvas-menu-light);
+  --canvas-menu-divider: dashed;
+}
+
+:is([data-github-canvas='midnight'], [data-canvas-style='midnight']) {
+  --canvas-menu-image: linear-gradient(to bottom, var(--canvas-menu-light), transparent 4rem);
+  --canvas-menu-edge: inset 0 0 0 1px var(--canvas-menu-light);
+  --canvas-menu-hover-edge: inset 0 -1px var(--canvas-accent);
+  --canvas-menu-item-radius: calc(var(--canvas-radius) * .4);
+  --canvas-menu-row-padding: 6px;
+}
