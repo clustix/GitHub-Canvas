@@ -7,7 +7,7 @@
   --canvas-menu: color-mix(in srgb, var(--canvas-surface) var(--canvas-menu-opacity), transparent);
   --canvas-border: color-mix(in srgb, var(--canvas-text) var(--canvas-border-opacity), transparent);
   --canvas-muted: color-mix(in srgb, var(--canvas-text) 76%, var(--canvas-surface));
-  --canvas-subtle: color-mix(in srgb, var(--canvas-accent) 9%, var(--canvas-panel));
+  --canvas-subtle: color-mix(in srgb, var(--canvas-accent) 9%, transparent);
   --canvas-raised: color-mix(in srgb, var(--canvas-surface) 94%, var(--canvas-text));
   --canvas-selected: color-mix(in srgb, var(--canvas-accent) 15%, var(--canvas-surface));
   --canvas-danger: light-dark(#ad2535, #ff9aab);
@@ -15,9 +15,9 @@
   --canvas-warning: light-dark(#825200, #ffd483);
   --canvas-done: light-dark(#6639a6, #d2afff);
 
-  --bgColor-default: var(--canvas-panel) !important;
+  --bgColor-default: transparent !important;
   --bgColor-muted: var(--canvas-subtle) !important;
-  --bgColor-inset: var(--canvas-editor) !important;
+  --bgColor-inset: var(--canvas-subtle) !important;
   --bgColor-emphasis: var(--canvas-muted) !important;
   --bgColor-accent-muted: color-mix(in srgb, var(--canvas-accent) 18%, transparent) !important;
   --fgColor-default: var(--canvas-text) !important;
@@ -53,9 +53,9 @@
   --borderRadius-medium: calc(var(--canvas-radius) * .55) !important;
   --borderRadius-large: var(--canvas-radius) !important;
 
-  --color-canvas-default: var(--canvas-panel) !important;
+  --color-canvas-default: transparent !important;
   --color-canvas-subtle: var(--canvas-subtle) !important;
-  --color-canvas-inset: var(--canvas-editor) !important;
+  --color-canvas-inset: var(--canvas-subtle) !important;
   --color-fg-default: var(--canvas-text) !important;
   --color-fg-muted: var(--canvas-muted) !important;
   --color-fg-subtle: var(--canvas-muted) !important;
@@ -103,10 +103,12 @@
   background-color: transparent !important;
 }
 
-/* Text outside a card can still sit over a photo or video. Paint the innermost
-   main landmark once, so nested layout wrappers do not accumulate opacity. */
+/* Give unstructured pages a light backing. On composed pages, the individual
+   cards and controls provide their own surfaces. */
 :root[data-github-canvas] :where(main, [role='main'], .application-main):not(:has(
-  :where(main, [role='main'], .application-main))),
+  :where(main, [role='main'], .application-main, section, article, .Box, .Layout,
+    .js-feed-item-view, .feed-item-content, #user-repositories-list, #user-starred-repos,
+    #user-stars-list, #readme, [data-testid='results-list'], textarea, [contenteditable='true']))),
 :root[data-github-canvas] :where(footer, [role='contentinfo']):not(:where(main, article, [role='main'], .Box) *) {
   background-color: var(--canvas-content) !important;
   border-radius: var(--canvas-radius);
@@ -130,8 +132,12 @@
   color: var(--canvas-text) !important;
 }
 
-:root[data-github-canvas] :is(.Box, .discussion-timeline .timeline-comment, .dashboard-sidebar .dashboard-sidebar-box,
-  .feed-item-content, .js-feed-item-view, .discussion-sidebar-item .Box,
+:root[data-github-canvas] :is(
+  .Box:not(:where(.Box, .timeline-comment, .feed-item-content, .js-feed-item-view, #readme,
+    .js-profile-editable-area, .contribution-activity-listing, .Overlay, dialog,
+    [data-testid='issue-viewer-issue-container']) *),
+  .discussion-timeline .timeline-comment, .dashboard-sidebar .dashboard-sidebar-box,
+  :where(.js-feed-item-view, .feed-item-content):not(:where(.js-feed-item-view, .feed-item-content) *),
   .profile-timeline-card-wrapper:not(:where(.profile-timeline, .contribution-activity-listing) *),
   [data-testid='issue-viewer-issue-container'], :where(.Layout-sidebar, .repository-sidebar) > .BorderGrid,
   :where(#user-repositories-list, #user-starred-repos, #user-stars-list, .js-repo-list,
@@ -148,14 +154,72 @@
       :is(.Box, .markdown-body, .timeline-comment, .Overlay, .Popover-message, dialog,
         .js-profile-editable-area, .contribution-activity-listing, .js-yearly-contributions,
         #user-repositories-list, #user-starred-repos, #user-stars-list) *
-    ):not(:has(.Box, .timeline-comment, .js-yearly-contributions, .contribution-activity-listing,
-      #user-repositories-list, #user-starred-repos, #user-stars-list))
+    ):not(:has(section, article, [role='region'], .Box, .timeline-comment, .js-yearly-contributions,
+      .contribution-activity-listing, .js-feed-item-view, .feed-item-content, #user-repositories-list,
+      #user-starred-repos, #user-stars-list, #readme, [data-testid='results-list'],
+      textarea, [contenteditable='true']))
   )) {
   background-color: var(--canvas-panel) !important;
   border-color: var(--canvas-border) !important;
   border-radius: var(--canvas-radius) !important;
   backdrop-filter: blur(var(--canvas-blur));
   box-shadow: var(--canvas-shadow);
+}
+
+/* Background utility classes on the dashboard often wrap both the composer
+   and its footer. Keep the wallpaper at that level and paint the input once. */
+:root[data-github-canvas][data-github-canvas-home] :where(.Box, .js-feed-item-view, .feed-item-content) {
+  --canvas-composer-fill: transparent;
+}
+
+:root[data-github-canvas][data-github-canvas-home] :is(.copilotPreview__container, copilot-dashboard-entrypoint,
+  :where(main, [role='main'], .application-main) :where(div, section):has(>
+    :where(form, [class*='composer' i], [data-testid*='composer' i]) :where(textarea, [contenteditable='true'])
+  )):not(:where(.Box, .feed-item-content, .js-feed-item-view)) {
+  --bgColor-muted: transparent !important;
+  --bgColor-inset: transparent !important;
+  --bgColor-accent-muted: transparent !important;
+  --color-canvas-subtle: transparent !important;
+  --color-canvas-inset: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+
+:root[data-github-canvas][data-github-canvas-home] :where(main, [role='main'], .application-main)
+  :is(form, :where([class*='Composer'], [class*='composer'], [data-testid*='composer']):not(form *):not(:has(
+    :where(form, [class*='Composer'], [class*='composer'], [data-testid*='composer'])
+    :where(textarea, [contenteditable='true'])
+  ))):has(
+    :where(textarea, [contenteditable='true'])
+  ) {
+  --bgColor-muted: transparent !important;
+  --bgColor-inset: transparent !important;
+  --color-canvas-subtle: transparent !important;
+  --color-canvas-inset: transparent !important;
+  background-color: var(--canvas-composer-fill, var(--canvas-panel)) !important;
+  border-color: var(--canvas-border) !important;
+
+  & :where(textarea, [contenteditable='true']) {
+    background-color: transparent !important;
+  }
+}
+
+:root[data-github-canvas][data-github-canvas-home] :where(main, [role='main'], .application-main)
+  :where(form, [class*='composer' i], [class*='chatinput' i], [data-testid*='composer' i],
+    copilot-dashboard-entrypoint):has(:where(textarea, [contenteditable='true']))
+  + :where(footer, [role='toolbar'], [class*='footer' i], [class*='toolbar' i],
+    [class*='options' i], div.color-bg-muted, div.bgColor-muted):not(:has(textarea, [contenteditable='true'])) {
+  margin-block-start: 4px !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-github-canvas][data-github-canvas-home] :where(main, [role='main'], .application-main)
+  :where(textarea, [contenteditable='true']):not(:where(form, [class*='Composer'], [class*='composer'],
+    [data-testid*='composer']) *) {
+  background-color: var(--canvas-composer-fill, var(--canvas-panel)) !important;
 }
 
 :root[data-github-canvas] :is(.js-yearly-contributions, .profile-timeline, .js-profile-editable-area,
@@ -196,6 +260,34 @@
 :root[data-github-canvas] :is(.Box > .Box-footer) {
   border-end-start-radius: var(--canvas-radius);
   border-end-end-radius: var(--canvas-radius);
+}
+
+/* The sticky file bar must cover the Markdown scrolling beneath it. */
+:root[data-github-canvas] [data-github-canvas-readme-header],
+:root[data-github-canvas] :is(#readme, [data-testid='readme'])
+  :is(.Box-header, .js-sticky, .js-position-sticky, .position-sticky, [data-testid='readme-header'],
+    [class*='StickyHeader'], [style*='position: sticky']):not(:where(.markdown-body) *),
+:root[data-github-canvas] .react-code-view:has(.markdown-body)
+  :is(.file-header, [data-testid='sticky-header']):not(:where(.markdown-body) *) {
+  background-color: color-mix(in srgb, var(--canvas-accent) 22%, var(--canvas-header)) !important;
+  border-color: var(--canvas-border) !important;
+  z-index: 3;
+}
+
+/* Keep the outer corners of the commit and file list, and square their seam. */
+:root[data-github-canvas] :is(.Box-header, .commit-tease, [data-testid='latest-commit'],
+  [class*='LatestCommit'], :where(div, header):has([data-testid='latest-commit'],
+    a[href*='/commit/'], a[href*='/commits/'], a[href$='/commits'], a[href*='/commits?']):not(
+      :has(.react-directory-filename-column)
+    ))
+  + :where(table, div, [role='grid']):has(.react-directory-filename-column) {
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+
+  & :where(div, table, [role='grid']):has(.react-directory-filename-column) {
+    border-start-start-radius: 0 !important;
+    border-start-end-radius: 0 !important;
+  }
 }
 
 :root[data-github-canvas] :is(dialog[open], [role='dialog'].Modal, .Overlay, .Popover-message,
@@ -260,10 +352,32 @@
   color: inherit;
 }
 
-:root[data-github-canvas] :is(.react-code-view, .blob-wrapper, .CodeMirror, .cm-editor, .markdown-body pre,
-  .file-editor-textarea, .react-blob-print-hide > [role='grid']) {
+:root[data-github-canvas] :is(:where(.react-code-view, .blob-wrapper):not(:has(.markdown-body, .react-directory-filename-column)),
+  .CodeMirror, .cm-editor,
+  .file-editor-textarea, .react-blob-print-hide > [role='grid']):not(
+  :where(:is(.react-code-view, .blob-wrapper):not(:has(.markdown-body, .react-directory-filename-column)),
+    .CodeMirror, .cm-editor) *) {
+  --codeMirror-bgColor: transparent !important;
   background-color: var(--canvas-editor) !important;
   color: var(--canvas-text);
+}
+
+/* Keep the code background on the scrollable block itself. */
+:root[data-github-canvas] .markdown-body pre {
+  background-color: var(--canvas-editor) !important;
+  border-radius: calc(var(--canvas-radius) * .55) !important;
+  color: var(--canvas-text);
+}
+
+:root[data-github-canvas] .markdown-body :where(.highlight, .snippet-clipboard-content):has(> pre),
+:root[data-github-canvas] .markdown-body pre :where(code, tt) {
+  background-color: transparent !important;
+}
+
+:root[data-github-canvas] .markdown-body :where(.highlight, .snippet-clipboard-content):has(
+  > :where(clipboard-copy, .zeroclipboard-container, .ClipboardButton)
+) > pre {
+  padding-inline-end: 3rem;
 }
 
 :root[data-github-canvas] :is(.react-code-text, .blob-code, .blob-code-inner, .cm-content) { color: var(--canvas-text); }

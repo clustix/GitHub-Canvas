@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "GitHub Canvas",
-  "version": "1.3.0",
+  "version": "1.3.4",
   "description": "Темы, прозрачность, изображения и видео для GitHub.",
   "permissions": ["storage"],
   "host_permissions": ["https://github.com/*"],
   "browser_specific_settings": {
     "gecko": {
-      "id": "github-canvas@clustix.dev",
+      "id": "github-canvas-style@clustix.dev",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
     }
