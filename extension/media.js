@@ -16,7 +16,7 @@ function canvasMedia(container, report = () => {}) {
       return;
     }
     video.play().catch(error => {
-      if (video === element && error.name === 'NotAllowedError') report('Firefox заблокировал автовоспроизведение видео.');
+      if (video === element && error.name === 'NotAllowedError') report('Браузер заблокировал автовоспроизведение видео.');
     });
   }
 

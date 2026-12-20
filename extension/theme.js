@@ -1,4 +1,6 @@
 /* Shared by the editor and GitHub content script. */
+const canvasBrowser = globalThis.browser ?? globalThis.chrome;
+
 const canvasTheme = (() => {
   const key = 'theme';
   const colors = ['background', 'surface', 'header', 'text', 'accent'];
@@ -188,13 +190,13 @@ const canvasTheme = (() => {
   }
 
   async function read() {
-    const items = await browser.storage.local.get(key);
+    const items = await canvasBrowser.storage.local.get(key);
     return normalize(items[key]);
   }
 
   function watch(apply) {
     let changed = false;
-    browser.storage.local.onChanged.addListener(changes => {
+    canvasBrowser.storage.local.onChanged.addListener(changes => {
       if (!Object.hasOwn(changes, key)) return;
       changed = true;
       apply(normalize(changes[key].newValue));

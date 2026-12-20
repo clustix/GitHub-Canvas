@@ -67,7 +67,7 @@
     removeFrame();
     frame = document.createElement('iframe');
     frame.id = 'github-canvas-background';
-    frame.src = browser.runtime.getURL('extension/background.html');
+    frame.src = canvasBrowser.runtime.getURL('extension/background.html');
     frame.title = 'GitHub Canvas';
     frame.tabIndex = -1;
     frame.setAttribute('aria-hidden', 'true');

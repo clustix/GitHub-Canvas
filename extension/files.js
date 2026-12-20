@@ -56,7 +56,7 @@ const canvasFiles = (() => {
         throw new DOMException('Файл фона был заменён в другом редакторе. Выберите его снова.', 'NotFoundError');
       }
       try {
-        await browser.storage.local.set({ [canvasTheme.key]: settings });
+        await canvasBrowser.storage.local.set({ [canvasTheme.key]: settings });
       } catch (error) {
         if (importing && previous.file?.id !== id) {
           await access('readwrite', store => store.delete(id)).catch(cleanupError => console.error('GitHub Canvas', cleanupError));

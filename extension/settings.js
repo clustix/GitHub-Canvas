@@ -34,6 +34,7 @@
   let pending;
   let saving = false;
   let openingPicker = false;
+  let windowId;
   let sidebarKey;
 
   document.body.toggleAttribute('data-file-sidebar', fileSidebar);
@@ -236,9 +237,12 @@
     openingPicker = true;
     openFilePicker.disabled = true;
     try {
-      const handoff = browser.storage.session.set({ [sidebarKey]: draft });
-      // Firefox requires this call in the same user gesture as the button.
-      await Promise.all([handoff, browser.sidebarAction.open()]);
+      const handoff = canvasBrowser.storage.session.set({ [sidebarKey]: draft });
+      // Both browsers require the panel to open in the button's user gesture.
+      const panel = canvasBrowser.sidePanel
+        ? canvasBrowser.sidePanel.open({ windowId })
+        : canvasBrowser.sidebarAction.open();
+      await Promise.all([handoff, panel]);
     } catch (error) {
       report('Не удалось открыть выбор файла.', true);
       console.error('GitHub Canvas', error);
@@ -319,27 +323,30 @@
   save.disabled = true;
   Promise.all([
     canvasTheme.read(),
-    popup || fileSidebar ? browser.windows.getCurrent() : null,
+    popup || fileSidebar ? canvasBrowser.windows.getCurrent() : null,
   ]).then(async ([settings, currentWindow]) => {
     saved = settings;
     draft = { ...settings };
-    if (currentWindow) sidebarKey = `file-sidebar:${currentWindow.id}`;
+    if (currentWindow) {
+      windowId = currentWindow.id;
+      sidebarKey = `file-sidebar:${windowId}`;
+    }
     if (!fileSidebar) {
       setFields();
       return;
     }
     let updated = false;
-    browser.storage.session.onChanged.addListener(changes => {
+    canvasBrowser.storage.session.onChanged.addListener(changes => {
       const value = changes[sidebarKey]?.newValue;
       if (!value) return;
       updated = true;
       receiveFileDraft(value);
-      browser.storage.session.remove(sidebarKey).catch(error => console.error('GitHub Canvas', error));
+      canvasBrowser.storage.session.remove(sidebarKey).catch(error => console.error('GitHub Canvas', error));
     });
-    const value = (await browser.storage.session.get(sidebarKey))[sidebarKey];
+    const value = (await canvasBrowser.storage.session.get(sidebarKey))[sidebarKey];
     if (!updated) {
       receiveFileDraft(value ?? settings);
-      if (value) await browser.storage.session.remove(sidebarKey);
+      if (value) await canvasBrowser.storage.session.remove(sidebarKey);
     }
   }).catch(error => {
     report('Загрузить настройки не удалось.', true);
